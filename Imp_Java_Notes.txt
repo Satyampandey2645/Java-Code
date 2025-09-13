@@ -1,0 +1,280 @@
+🔹 Java is platform Independent but JVM is platform dependent
+
+JDK -> Java Development Kit
+JRE -> Java Runtime Environment 
+JVM -> Java Virtual Machine
+
+JVM reads the compiled .class files which is also known as byte code and converts them into machine-specific 
+instructions so your computer can understand and execute them. Every operating system has its own version of JVM, 
+which is why Java programs run on any platform.
+  
+JVM with libraries is a part of JRE. Whenever we run something it runs inside JRE and JVM is responsible to run it.
+As a developer we will need to install JDK and in this JDK we will get updated version of JRE and JVM.
+
+                |-------------|                                            |---------------------------|
+                |  |--------| |                                            |                           |
+                |  |  JVM   | |                                            |  |---------------------|  | 
+                |  |--------| |                                            |  |                     |  |
+                |J     R     E|                                            |  |  |---------------|  |  |
+      |----------------------------------|                                 |  |  |               |  |  |
+      |               OS                 |                                 |  |  |J     V       M|  |  |
+   |-------------------------------------------|                           |  |  |---------------|  |  |
+   |                 Hardware                  |                           |  |J        R          E|  |  
+   |-------------------------------------------|                           |  |---------------------|  |
+                                                                           |J           D             K|
+                                                                           | --------------------------|
+
+javac filename(javac Hello.java) -> it will convert program into bytecode and give .class file
+java classname(java Hello) -> it will run the bytecode and gives us output of our program
+
+Java is a strongly typed language which means every variable must have a declared data type.
+
+
+🔹                                               DataTypes
+                           |-------------------------|---------------------------|
+                           |                                                     |
+                        Primitive                                          Non-Primitive
+
+Primitive: These are the most basic data types in Java. They are predefined by the language and store simple values.
+
+| Data Type | Size    | Description                                      | Example             |
+| --------- | ------- | ------------------------------------------------ | ------------------- |
+| `byte`    | 1 byte  | Stores whole numbers from -128 to 127            | `byte a = 100;`     |
+| `short`   | 2 bytes | Stores whole numbers from -32,768 to 32,767      | `short b = 20000;`  |
+| `int`     | 4 bytes | Stores whole numbers from -2^31 to 2^31-1        | `int c = 50000;`    |
+| `long`    | 8 bytes | Stores very large integers                       | `long d = 100000L;` |
+| `float`   | 4 bytes | Stores fractional numbers (6-7 digits precision) | `float e = 5.75f;`  |
+| `double`  | 8 bytes | Stores fractional numbers (15 digits precision)  | `double f = 19.99;` |
+| `char`    | 2 bytes | Stores a single character (Unicode)              | `char g = 'A';`     |
+| `boolean` | 1 bit   | Stores `true` or `false`                         | `boolean h = true;` |
+
+int and double are default types.
+
+Non-Primitive: These are not defined by the language directly but created by the programmer or part of Java’s 
+libraries. They store references to objects, not the actual data.
+
+| Type       | Description                                                    | Example                    |
+| ---------- | -------------------------------------------------------------- | -------------------------- |
+| `String`   | A sequence of characters (not a primitive type in Java)        | `String s = "Hello";`      |
+| Arrays     | A collection of similar type elements                          | `int[] arr = {1, 2, 3};`   |
+| Classes    | Custom data types with fields and methods                      | `class Student {}`         |
+| Interfaces | Abstract types to achieve abstraction and multiple inheritance | `interface Animal {}`      |
+| Enums      | Special class for fixed set of constants                       | `enum Color { RED, BLUE }` |
+
+⚠️ Key Differences
+
+| Feature           | Primitive                      | Non-Primitive               |
+| ----------------- | ------------------------------ | --------------------------- |
+| Stored in         | Stack                          | Heap (reference in stack)   |
+| Memory efficiency | More efficient                 | Slightly heavier            |
+| Null allowed      | No                             | Yes (`null` value possible) |
+| Default values    | Yes (e.g., 0, false, '\u0000') | null                        |
+| Mutable           | No                             | Usually mutable             |
+
+
+We can calculate range of DataTypes by using the formula:
+For an n-bit signed type:
+ * Minimum = -2^(n-1)
+ * Maximum = 2^(n-1) - 1
+
+| Type  | Bits | Formula       | Range                           |
+| ----- | ---- | ------------- | ------------------------------- |
+| byte  | 8    | -2⁷ to 2⁷-1   | -128 to 127                     |
+| short | 16   | -2¹⁵ to 2¹⁵-1 | -32,768 to 32,767               |
+| int   | 32   | -2³¹ to 2³¹-1 | -2,147,483,648 to 2,147,483,647 |
+| long  | 64   | -2⁶³ to 2⁶³-1 | Very large range                |
+
+
+🔹 Literals in Java
+In Java, literals are the fixed values assigned directly to variables or constants. They represent the actual 
+data used in the program.
+
+✅ Types of Literals in Java:
+
+| Literal Type       | Description                             | Example                       |
+| ------------------ | --------------------------------------- | ----------------------------- |
+| **Integer**        | Whole numbers                           | `10`, `0b1010`, `0x1F`, `077` |
+| **Floating Point** | Numbers with decimals                   | `3.14`, `2.5f`, `1.5e2`       |
+| **Character**      | A single character enclosed in `' '`    | `'A'`, `'9'`, `'\n'`          |
+| **String**         | Sequence of characters in double quotes | `"Hello"`, `"Java123"`        |
+| **Boolean**        | Only two possible values                | `true`, `false`               |
+| **Null**           | Represents no object                    | `null`                        |
+
+
+🔹 In Java, type conversion, also known as type casting, involves converting a value from one data type to another. 
+   This can occur either implicitly (automatically by the compiler) or explicitly (manually by the programmer).   
+
+   1. Implicit Type Conversion (Widening Casting):
+      * This type of conversion happens automatically when a smaller data type is converted to a larger, compatible data type.
+      * It is considered "safe" because there is no risk of data loss.
+      * Examples include converting an int to a long, a float to a double, or an int to a float. 
+
+   2. Explicit Type Conversion (Narrowing Casting):
+      * This type of conversion requires the programmer to explicitly specify the target data type using a cast operator ().
+      * It is used when converting a larger data type to a smaller data type, or when converting between incompatible types.
+      * There is a potential risk of data loss or loss of precision during explicit conversion if the target type cannot 
+        fully accommodate the value of the source type.   
+
+#Note: When we convert int into byte then we use this ( e.g ByteVar = (byte)IntVar ) and if the value of int variable 
+       is out of range of byte(256)then IntVar % ByteRange(256)   
+       
+       Example: int a = 12;
+                byte b = 127;
+                b = (byte)a;  // 12
+
+                int x = 257;  // Value of x is out of range of byte(256)
+                byte y = 127;
+                y = (byte)x;  // 257 % 256 = 1   // range of byte is -128 to 127 = total 256  
+
+
+🔹 Unary Operators
+   Unary operators in Java are operators that operate on only one operand. They are mostly used to perform operations 
+   like increment, decrement, negation, or logical NOT.
+
+   🔸 Types of Unary Operators:
+
+   | Operator | Name                | Description / Use                               | Example           |
+   | -------- | ------------------- | ----------------------------------------------- | ----------------- |
+   | `+`      | Unary plus          | Indicates a positive value (usually optional)   | `+a`              |
+   | `-`      | Unary minus         | Negates a value (makes positive → negative)     | `-a`              |
+   | `++`     | Increment           | Increases value by 1 (prefix/postfix)           | `++a`, `a++`      |
+   | `--`     | Decrement           | Decreases value by 1 (prefix/postfix)           | `--a`, `a--`      |
+   | `!`      | Logical NOT         | Reverses the value of a boolean expression      | `!true` → `false` |
+   | `~`      | Bitwise complement  | Inverts each bit of an integer (1’s complement) | `~a`              |
+
+  🧠 Explanation of Bitwise Complement (~):
+     * It flips each bit:
+       -> 10 in binary = 0000 1010
+       -> ~10 = 1111 0101 → which is -11 in 2's complement.
+
+
+🔹 Increment and Decrement Operators in Java
+  * Increment Operators increases the value of a variable by 1.
+  * Decrement Operators decreases the value of a variable by 1
+
+  🔸 Types of Increment and Decrement Operators: Prefix vs Postfix
+
+     | Type        | Syntax       | Description                                     |
+     | ----------- | ------------ | ----------------------------------------------- |
+     | **Prefix**  | `++a`, `--a` | Value is updated **before** using in expression |
+     | **Postfix** | `a++`, `a--` | Value is updated **after** using in expression  |
+
+
+| Operator | Description    | Example Before | Example After      |
+| -------- | -------------- | -------------- | ------------------ |
+| `++a`    | Pre-increment  | `a = 5`        | `a = 6`, used as 6 |
+| `a++`    | Post-increment | `a = 5`        | used as 5, `a = 6` |
+| `--a`    | Pre-decrement  | `a = 5`        | `a = 4`, used as 4 |
+| `a--`    | Post-decrement | `a = 5`        | used as 5, `a = 4` |
+
+
+🔹 Bitwise Operators
+   Bitwise operators in Java manipulate individual bits of integer data types (byte, short, int, long). 
+   They are used for low-level programming, such as encryption, compression, graphics, and hardware programming.
+
+   🔸 List of Bitwise operators
+
+      | Operator | Name                 | Description                              | Example (`a = 5`, `b = 3`)               |     
+      | -------- | -------------------- | ---------------------------------------- | ---------------------------------------- |
+      | `&`      | Bitwise AND          | 1 if **both bits** are 1                 | `a & b → 5 & 3 → 0101 & 0011 = 0001` (1) |     
+      | `|`      | Bitwise OR           | 1 if **at least one** bit is 1           | `a | b → 0101 | 0011 = 0111` (7)       |
+      | `^`      | Bitwise XOR          | 1 if **bits are different**              | `a ^ b → 0101 ^ 0011 = 0110` (6)         |     
+      | `~`      | Bitwise Complement   | Inverts all bits (1’s complement)        | `~a → ~0101 = 1010` (in 2's comp = -6)   |     
+      | `<<`     | Left Shift           | Shifts bits left and fills with 0        | `a << 1 → 0101 << 1 = 1010` (10)         |     
+      | `>>`     | Right Shift          | Shifts bits right, **preserving sign**   | `a >> 1 → 0101 >> 1 = 0010` (2)          |     
+      | `>>>`    | Unsigned Right Shift | Shifts bits right, **fills left with 0** | `-8 >>> 1` → depends on binary rep       |
+
+   🧠 Notes:
+      * Bitwise operators only work with integer types (not float or double).
+      * >>> is used to ignore the sign bit (unsigned right shift).
+      * Bitwise operations are faster than arithmetic and often used in system-level or optimization code.
+
+
+🔹 Ternary Operator
+   The ternary operator in Java is a shorthand for if-else. It's the only conditional operator in Java that takes 
+   three operands, hence the name ternary.
+
+   Syntax:-   condition ? value_if_true : value_if_false;
+
+
+🔹 Class – Blueprint
+   * A class is like a blueprint or template for creating objects.
+   * It defines properties (variables) and behaviors (methods) that the object will have.
+
+🔹 Object – Instance
+   * An object is a real-world instance of a class.
+   * When you create an object, you're bringing the blueprint to life.
+
+   🔸 Real-Life Analogy:
+
+      | Term   | Real-World Example                      |
+      | ------ | --------------------------------------- |
+      | Class  | Blueprint of a house                    |
+      | Object | Actual house built using that blueprint |
+
+   🔸 Summary:
+
+      | Feature     | Class                                       | Object                           |
+      | ----------- | ------------------------------------------- | -------------------------------- |
+      | What it is  | Blueprint or template                       | Instance of a class              |
+      | Memory      | Doesn’t take memory until object is created | Takes memory in heap             |
+      | Declaration | `class Car { ... }`                         | `Car myCar = new Car();`         |
+      | Use         | Defines properties & methods                | Accesses and uses those features |
+
+   🧠 Notes:   
+       * JVM creates objects in java indirectly.
+
+   🔸 JVM (Java Virtual Machine) Role:
+      The JVM is responsible for running your Java program.
+      It handles:
+        * Memory management
+        * Object creation (when instructed by your code)
+        * Garbage collection
+        * Method execution
+        * Bytecode interpretation   
+
+   🔸 🔨 But who tells the JVM to create an object?
+   🧠 You do — when you write code like:  
+       Car myCar = new Car(); // ← This is YOU telling the JVM to create an object
+
+       ➡ The new keyword tells the JVM to:
+       * Allocate memory for the object in the heap
+       * Call the constructor (like Car() in this case)
+       * Return a reference to that memory
+
+   🔸 So: Does JVM create objects?
+      | Case                                  | Answer  | Explanation                                                      |
+      | ------------------------------------- | ------- | ---------------------------------------------------------------- |
+      | **Automatically creates object**      | ❌ No   | JVM doesn’t create objects unless your code says so              |
+      | **Handles object creation when told** | ✅ Yes  | When you use `new`, JVM creates and manages the object in memory |
+
+   🧠 Bonus: JVM-created internal objects
+      The JVM may internally create objects for you, like:
+       * String literals (pooled in the String Constant Pool)
+       * Autoboxing: Integer a = 10; → JVM converts int to Integer
+       * Exception handling objects (e.g., new NullPointerException())  
+
+   ✅ Final Answer:
+       * You request object creation using new. JVM executes the creation, allocates memory, and manages it.    
+
+   🧠 Notes: We creates class files and then that class file gets compiled to create a byte code and that byte code goes
+              to the JVM and we will get objects
+
+
+Imp_Notes: Suppose I have created a folder named OOPs and in that folder I want to create java files so the 
+           package name should be declared as "package foldername" and the java files of that folder will be 
+           run by using command: 
+            ->  javac OOPs\OOPs1.java
+            ->  java OOPs.OOPs1
+
+           📌 Key Rule:
+               * If your Java file says package OOPs;, the file must be inside a folder named OOPs
+               * When running, use the full package name like java OOPs.OOPs1
+               * Always run from the folder that contains the package folder, not from inside the package itself  
+
+           ❌ Common Mistake to Avoid:
+               * Running java OOPs1 from inside the OOPs folder will fail if package OOPs; is declared, because the 
+                 JVM expects the class to be in OOPs/OOPs1.class relative to your current directory.   
+   
+   
+
